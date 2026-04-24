@@ -1,3 +1,24 @@
+## Version 0.7.1
+
+### Bug fixes
+* StackOverflowError at ROITypeAdapters.writeCoordinates when exporting some geometries (https://github.com/qupath/qupath/issues/2115)
+* 'Open image' dialog cannot be resized (https://github.com/qupath/qupath/issues/2099)
+* Drawing/moving annotations can cause jiggly class list scrolling behavior (https://github.com/qupath/qupath/issues/2101)
+* Removing child objects can give an unexpected exception in scripts (https://github.com/qupath/qupath/issues/2111)
+* Nested detections render poorly when filled (https://github.com/qupath/qupath/issues/2112)
+
+### Dependency updates
+* Bio-Formats 8.5.0
+* Commonmark 0.28.0
+* Groovy 5.0.5
+* Guava 33.6.0
+* JavaCPP 1.5.13
+* JavaFX 26.0.1
+* Logback 1.5.32
+* OpenCV 4.13.0
+* SciJava POM 44.0.0
+
+
 ## Version 0.7.0
 
 ### Enhancements
