@@ -6,6 +6,10 @@ name: Build packages with jpackage
 on:
   workflow_dispatch:
     inputs:
+      git_ref:
+        description: 'Branch, tag, or SHA to check out'
+        required: false
+        type: string
       extensions:
         description: Comma-separated list of extensions to build with.
         required: false
@@ -16,7 +20,10 @@ on:
         description: Comma-separated list of extensions to build with.
         required: false
         type: string
-
+      git_ref:
+        description: 'Branch, tag, or SHA to check out'
+        required: false
+        type: string
 
 
 jobs:
@@ -42,6 +49,7 @@ jobs:
     - uses: actions/checkout@v4
       with:
         path: qupath
+        ref: ${{ inputs.git_ref }}
 
     - name: Clone extensions
       if: ${{ github.event.inputs.extensions != '' }}
