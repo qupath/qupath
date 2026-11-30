@@ -43,9 +43,9 @@ public class WebViews {
 	private static final StringProperty userStylesheet = new SimpleStringProperty();
 	
 	static {
-		QuPathStyleManager.fontProperty().addListener((v, o, n) -> updateStylesheet());
-		QuPathStyleManager.selectedStyleProperty().addListener((v, o, n) -> updateStylesheet());
-		Platform.getPreferences().colorSchemeProperty().addListener((v, o, n) -> updateStylesheet());
+		QuPathStyleManager.fontProperty().subscribe(_ -> updateStylesheet());
+		QuPathStyleManager.selectedStyleProperty().subscribe(_ -> updateStylesheet());
+		Platform.getPreferences().colorSchemeProperty().subscribe(_ -> updateStylesheet());
 		updateStylesheet();
 	}
 	
@@ -53,7 +53,7 @@ public class WebViews {
 	 * Create a new {@link WebView}.
 	 * @param bindStylesheetToStyle if true, update the user stylesheet location for the {@link WebEngine} automatically based on
 	 *                               the current QuPath style (e.g. dark mode)
-	 * @return
+	 * @return a webview
 	 * @see #bindUserStylesheetToStyle(WebEngine)
  * @since v0.4.0
 	 */
@@ -69,7 +69,7 @@ public class WebViews {
 	/**
 	 * Bind the {@link WebEngine#userStyleSheetLocationProperty()} to a stylesheet determined based on QuPath's 
 	 * current style (e.g. light or dark mode, serif or sans-serif fonts).
-	 * @param engine
+	 * @param engine the web engine
 	 */
 	public static void bindUserStylesheetToStyle(WebEngine engine) {
 		engine.userStyleSheetLocationProperty().unbind();
@@ -97,7 +97,7 @@ public class WebViews {
 		}
 		
 		var scheme = QuPathStyleManager.getStyleColorScheme();
-		if (scheme != null && scheme == ColorScheme.DARK)
+		if (scheme == ColorScheme.DARK)
 			cssName += "dark";
 		else
 			cssName += "light";

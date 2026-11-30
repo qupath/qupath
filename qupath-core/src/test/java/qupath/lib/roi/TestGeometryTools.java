@@ -35,6 +35,7 @@ import org.locationtech.jts.operation.valid.IsValidOp;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import qupath.lib.geom.Point2;
+import qupath.lib.objects.PathObject;
 import qupath.lib.objects.hierarchy.PathObjectHierarchy;
 import qupath.lib.regions.ImagePlane;
 import qupath.lib.roi.interfaces.ROI;
@@ -117,14 +118,14 @@ public class TestGeometryTools {
 
 			var filledNested = (Polygon) GeometryTools.fillHoles(nested);
 			assertNotEquals(nested.getArea(), filledNested.getArea());
-			assertNotEquals(nested.getNumGeometries(), 1);
-			assertEquals(filledNested.getNumInteriorRing(), 0);
+			assertNotEquals(1, nested.getNumGeometries());
+			assertEquals(0, filledNested.getNumInteriorRing());
 			assertEquals(filledNested.getArea(), GeometryTools.externalRingArea(filledNested));
 
 			var filledNested2 = (Polygon) GeometryTools.fillHoles(nested2);
 			assertNotEquals(nested2.getArea(), filledNested2.getArea());
-			assertNotEquals(nested2.getNumGeometries(), 1);
-			assertEquals(filledNested2.getNumInteriorRing(), 0);
+			assertNotEquals(1, nested2.getNumGeometries());
+			assertEquals(0, filledNested2.getNumInteriorRing());
 			assertEquals(filledNested2.getArea(), GeometryTools.externalRingArea(filledNested2));
 
 			for (var geom : geometries) {
@@ -245,13 +246,13 @@ public class TestGeometryTools {
 		var factory = GeometryTools.getDefaultFactory();
 		var multipolygon1 = factory.createMultiPolygon(new Polygon[]{small, large, largeTranslated});
 		var multipolygon2 = factory.createMultiPolygon(new Polygon[]{large, small, largeTranslated});
-		var geomcollection1 = factory.createGeometryCollection(new Geometry[]{small, large, largeTranslated});
-		var geomcollection2 = factory.createGeometryCollection(new Geometry[]{large, small, largeTranslated});
+		var geomCollection1 = factory.createGeometryCollection(new Geometry[]{small, large, largeTranslated});
+		var geomCollection2 = factory.createGeometryCollection(new Geometry[]{large, small, largeTranslated});
 
 		assertEquals(large, GeometryTools.findLargestPolygon(multipolygon1));
 		assertEquals(large, GeometryTools.findLargestPolygon(multipolygon2));
-		assertEquals(large, GeometryTools.findLargestPolygon(geomcollection1));
-		assertEquals(large, GeometryTools.findLargestPolygon(geomcollection2));
+		assertEquals(large, GeometryTools.findLargestPolygon(geomCollection1));
+		assertEquals(large, GeometryTools.findLargestPolygon(geomCollection2));
 	}
 
 	@Test
@@ -262,11 +263,11 @@ public class TestGeometryTools {
 		var large = GeometryTools.createRectangle(0, 0, 99, 99);
 
 		var factory = GeometryTools.getDefaultFactory();
-		var geomcollection1 = factory.createGeometryCollection(new Geometry[]{withHole, large});
-		var geomcollection2 = factory.createGeometryCollection(new Geometry[]{large, withHole});
+		var geomCollection1 = factory.createGeometryCollection(new Geometry[]{withHole, large});
+		var geomCollection2 = factory.createGeometryCollection(new Geometry[]{large, withHole});
 
-		assertEquals(large, GeometryTools.findLargestPolygon(geomcollection1));
-		assertEquals(large, GeometryTools.findLargestPolygon(geomcollection2));
+		assertEquals(large, GeometryTools.findLargestPolygon(geomCollection1));
+		assertEquals(large, GeometryTools.findLargestPolygon(geomCollection2));
 	}
 
 	@Test
@@ -303,11 +304,11 @@ public class TestGeometryTools {
 
 
 	/**
-	 * The behavior of Polygonizer is rather... confusing.
-	 * And non-deterministic.
-	 * See https://github.com/locationtech/jts/issues/1063
-	 * This test is ignored, but can be used to investigate the behavior of Polygonizer.
-	 */
+     * The behavior of Polygonizer is rather... confusing.
+     * And non-deterministic.
+     * See <a href="https://github.com/locationtech/jts/issues/1063">...</a>
+     * This test is ignored, but can be used to investigate the behavior of Polygonizer.
+     */
 	@Test
 	@Disabled
 	public void randomPolygonize() {
