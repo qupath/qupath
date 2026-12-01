@@ -32,7 +32,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: git_ref
+          ref: ${{ inputs.git_ref }}
 
       - name: Set QuPath version
         shell: bash
