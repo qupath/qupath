@@ -36,7 +36,7 @@ jfxtras         = "17-r1"
 jts             = "1.20.0"
 junit           = "5.11.0"
 
-logback         = "1.5.32"
+logback         = "1.5.35"
 logviewer       = "0.3.0"
 
 extensionmanager= "1.1.1"

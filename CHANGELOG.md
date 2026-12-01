@@ -20,7 +20,7 @@
 
 ### Dependency updates
 * Groovy 5.0.5
-* Logback 1.5.32
+* Logback 1.5.35
 
 
 ## Version 0.7.0
