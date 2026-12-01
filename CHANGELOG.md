@@ -15,6 +15,8 @@
 * ImageOps morphological filters (maximum, minimum, opening, closing) are not thread-safe (https://github.com/qupath/qupath/issues/2202)
 * Multithreading bug with `FastPolygonUnion` (https://github.com/qupath/qupath/pull/2220)
 * ImageServer.readRegion doesn't have consistent behavior for out-of-bounds requests (https://github.com/qupath/qupath/issues/2223)
+* Fix GeoJSON output, don't normalize non-area geometries by default (https://github.com/qupath/qupath/issues/2246)
+* Failure to load files without file extension when using Drag and Drop (https://github.com/qupath/qupath/issues/2250)
 
 ### Dependency updates
 * Groovy 5.0.5
