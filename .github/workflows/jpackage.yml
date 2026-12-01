@@ -10,18 +10,18 @@ on:
         description: 'Branch, tag, or SHA to check out'
         required: false
         type: string
-      extensions:
-        description: Comma-separated list of extensions to build with.
+      java-version:
+        description: "The java version to be used in the build"
         required: false
         type: string
   workflow_call:
     inputs:
-      extensions:
-        description: Comma-separated list of extensions to build with.
-        required: false
-        type: string
       git_ref:
         description: 'Branch, tag, or SHA to check out'
+        required: false
+        type: string
+      java-version:
+        description: "The java version to be used in the build"
         required: false
         type: string
 
@@ -74,7 +74,7 @@ jobs:
     - name: Set up JDK 25
       uses: actions/setup-java@v4
       with:
-        java-version: '25'
+        java-version: ${{ inputs.java-version }}
         distribution: 'temurin'
 
     - name: Setup Gradle
