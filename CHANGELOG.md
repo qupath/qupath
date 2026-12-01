@@ -19,7 +19,6 @@
 * Failure to load files without file extension when using Drag and Drop (https://github.com/qupath/qupath/issues/2250)
 
 ### Dependency updates
-* Groovy 5.0.5
 * Logback 1.5.35
 
 
