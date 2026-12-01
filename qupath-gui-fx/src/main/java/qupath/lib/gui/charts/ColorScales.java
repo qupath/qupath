@@ -389,7 +389,7 @@ public class ColorScales {
 		public void prepare(List<? extends XYChart.Series<?, ?>> seriesList) {
 			double min = Double.POSITIVE_INFINITY;
 			double max = Double.NEGATIVE_INFINITY;
-			for (var series: seriesList) {
+			for (var series : seriesList) {
 				for (var data : series.getData()) {
 					double val = getMeasurement(data);
 					if (!Double.isFinite(val) || Double.isNaN(val)) {
@@ -402,12 +402,20 @@ public class ColorScales {
 			if (min == Double.POSITIVE_INFINITY && max == Double.NEGATIVE_INFINITY) {
 				return;
 			}
+			if (isAutoRanging()) {
+				setLowerBound(Math.min(min, getLowerBound()));
+				setUpperBound(Math.max(max, getUpperBound()));
+			} else {
+				if (getLowerBound() == Double.POSITIVE_INFINITY) {
+					setLowerBound(Math.min(min, getLowerBound()));
+				}
+				if (getUpperBound() == Double.NEGATIVE_INFINITY) {
+					setUpperBound(Math.max(max, getUpperBound()));
+				}
+			}
 			// first set the bounds directly so that we can calculate colors
-			setLowerBound(Math.min(min, getLowerBound()));
-			setUpperBound(Math.max(max, getUpperBound()));
 			colorAxis.setLowerBound(getLowerBound());
 			colorAxis.setUpperBound(getUpperBound());
-
 			// then call invalidateRange so we hopefully get the nice auto-ranging from jfx (if set)
 			colorAxis.invalidateRange(List.of());
 			remakeFill();
