@@ -22,6 +22,7 @@ jobs:
     uses: ./.github/workflows/jpackage.yml
     with:
       extensions: ${{ inputs.extensions }}
+      git_ref: ${{ inputs.git_ref }}
 
   release:
     needs: jpackage
