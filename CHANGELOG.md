@@ -17,15 +17,9 @@
 * ImageServer.readRegion doesn't have consistent behavior for out-of-bounds requests (https://github.com/qupath/qupath/issues/2223)
 
 ### Dependency updates
-* Bio-Formats 8.5.0
-* Commonmark 0.28.0
 * Groovy 5.0.5
-* Guava 33.6.0
 * JavaCPP 1.5.13
-* JavaFX 26.0.1
 * Logback 1.5.32
-* OpenCV 4.13.0
-* SciJava POM 44.0.0
 
 
 ## Version 0.7.0
