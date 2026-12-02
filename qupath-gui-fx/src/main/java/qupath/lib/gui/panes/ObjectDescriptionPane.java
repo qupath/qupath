@@ -76,14 +76,14 @@ public class ObjectDescriptionPane<T> {
 	
 	private static final Logger logger = LoggerFactory.getLogger(ObjectDescriptionPane.class);
 	
+	private final ObjectObserver<T> observer;
+	private final BorderPane pane;
 	private ObservableValue<ImageData<T>> imageData;
-	private ObjectObserver<T> observer;
-	private BorderPane pane;
-	
+
 	private PathObjectMiniPane pathObjectPane;
 	
-	private MarkdownConverter converter = new MarkdownConverter();
-	private WebView webview = WebViews.create(true);
+	private final MarkdownConverter converter = new MarkdownConverter();
+	private final WebView webview = WebViews.create(true);
 	
 	private ObjectDescriptionPane(ObservableValue<ImageData<T>> imageData, boolean includeTitle) {
 		this.imageData = imageData;
