@@ -190,10 +190,6 @@ public class ObjectDescriptionPane<T> {
 			String spanString = "<span style=\"color: rgba(127, 127, 127, 0.8);\">%s</span>";
 			engine.loadContent(String.format(spanString, msg));
 		} else {
-			if (description.startsWith("https://")) {
-				engine.load(description.strip());
-				return;
-			}
 			String html;
 			if (description.trim().startsWith("<html>"))
 				html = description;
