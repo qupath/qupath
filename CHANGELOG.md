@@ -1,6 +1,7 @@
 ## Version 0.7.1
 
 ### Bug fixes
+* Disable JavaScript by default in WebViews.create, and don't redirect to https web pages in annotation descriptions.
 * StackOverflowError at ROITypeAdapters.writeCoordinates when exporting some geometries (https://github.com/qupath/qupath/issues/2115)
 * 'Open image' dialog cannot be resized (https://github.com/qupath/qupath/issues/2099)
 * Drawing/moving annotations can cause jiggly class list scrolling behavior (https://github.com/qupath/qupath/issues/2101)
