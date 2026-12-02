@@ -163,7 +163,7 @@ public class Charts {
 
 		/**
 		 * Specify the side of the chart where the legend should be shown.
-		 * Valid values are {@code "top", "bottom", "left", "right"}.
+		 * Valid values are {@code "top", "t", "bottom", "b", "left", "l", "right", "r"}.
 		 * <p>
 		 * Any other value (including null) will result in the legend being hidden.
 		 *
@@ -173,18 +173,13 @@ public class Charts {
 		public T legend(String side) {
 			if (side == null)
 				return legend(false);
-			switch (side.toLowerCase()) {
-				case "top":
-					return legend(Side.TOP);
-				case "bottom":
-					return legend(Side.BOTTOM);
-				case "left":
-					return legend(Side.LEFT);
-				case "right":
-					return legend(Side.RIGHT);
-				default:
-					return legend(false);
-			}
+            return switch (side.strip().toLowerCase()) {
+                case "top", "t" -> legend(Side.TOP);
+                case "bottom", "b" -> legend(Side.BOTTOM);
+                case "left", "l" -> legend(Side.LEFT);
+                case "right", "r" -> legend(Side.RIGHT);
+                default -> legend(false);
+            };
 		}
 
 		/**
