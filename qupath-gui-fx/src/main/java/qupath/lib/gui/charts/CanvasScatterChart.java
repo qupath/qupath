@@ -7,6 +7,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import javafx.animation.AnimationTimer;
+import javafx.application.Platform;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.ObjectProperty;
@@ -323,8 +324,16 @@ public class CanvasScatterChart<X extends Number,Y extends Number> extends Scatt
                 }
             }
         }
-        container.getChildren().setAll(legendItems);
-        setLegend(container);
+
+        Runnable r = () -> {
+            container.getChildren().setAll(legendItems);
+            setLegend(container);
+        };
+        if (!Platform.isFxApplicationThread()) {
+            Platform.runLater(r);
+        } else {
+            r.run();
+        }
     }
 
     private final AnimationTimer timer = new AnimationTimer() {
