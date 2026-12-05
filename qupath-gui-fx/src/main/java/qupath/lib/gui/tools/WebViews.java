@@ -53,12 +53,13 @@ public class WebViews {
 	 * Create a new {@link WebView}.
 	 * @param bindStylesheetToStyle if true, update the user stylesheet location for the {@link WebEngine} automatically based on
 	 *                               the current QuPath style (e.g. dark mode)
-	 * @return
+	 * @return a webview with JavaScript disabled.
 	 * @see #bindUserStylesheetToStyle(WebEngine)
  * @since v0.4.0
 	 */
 	public static WebView create(boolean bindStylesheetToStyle) {
 		var webview = new WebView();
+        webview.getEngine().setJavaScriptEnabled(false);
 		if (bindStylesheetToStyle) {
 			bindUserStylesheetToStyle(webview.getEngine());
 		}

@@ -76,14 +76,14 @@ public class ObjectDescriptionPane<T> {
 	
 	private static final Logger logger = LoggerFactory.getLogger(ObjectDescriptionPane.class);
 	
+	private final ObjectObserver<T> observer;
+	private final BorderPane pane;
 	private ObservableValue<ImageData<T>> imageData;
-	private ObjectObserver<T> observer;
-	private BorderPane pane;
-	
+
 	private PathObjectMiniPane pathObjectPane;
 	
-	private MarkdownConverter converter = new MarkdownConverter();
-	private WebView webview = WebViews.create(true);
+	private final MarkdownConverter converter = new MarkdownConverter();
+	private final WebView webview = WebViews.create(true);
 	
 	private ObjectDescriptionPane(ObservableValue<ImageData<T>> imageData, boolean includeTitle) {
 		this.imageData = imageData;
@@ -190,10 +190,6 @@ public class ObjectDescriptionPane<T> {
 			String spanString = "<span style=\"color: rgba(127, 127, 127, 0.8);\">%s</span>";
 			engine.loadContent(String.format(spanString, msg));
 		} else {
-			if (description.startsWith("https://")) {
-				engine.load(description.strip());
-				return;
-			}
 			String html;
 			if (description.trim().startsWith("<html>"))
 				html = description;
