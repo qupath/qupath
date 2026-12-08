@@ -8,6 +8,14 @@ on:
         description: Comma-separated list of extensions to build with.
         required: false
         type: string
+      git-ref:
+        description: 'Branch, tag, or SHA to check out'
+        required: false
+        type: string
+      java-version:
+        description: "The java version to be used in the build"
+        required: false
+        type: string
 
 concurrency: release-${{ github.ref }}
 permissions:
@@ -18,7 +26,8 @@ jobs:
     name: Run JPackage
     uses: ./.github/workflows/jpackage.yml
     with:
-      extensions: ${{ inputs.extensions }}
+      java-version: ${{ inputs.java-version }}
+      git-ref: ${{ inputs.git-ref}}
 
   release:
     needs: jpackage

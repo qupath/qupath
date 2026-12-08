@@ -5,6 +5,15 @@ name: Publish release to SciJava Maven
 
 on: 
   workflow_dispatch:
+    inputs:
+      git-ref:
+        description: 'Branch, tag, or SHA to check out'
+        required: false
+        type: string
+      java-version:
+        description: "The java version to be used in the build"
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -14,9 +23,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.git-ref }}
       - uses: actions/setup-java@v5
         with:
-          java-version: 25
+          java-version: ${{ inputs.java-version }}
           distribution: temurin
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
