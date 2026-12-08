@@ -1,6 +1,7 @@
 ## Version 0.7.1
 
 ### Bug fixes
+* Disable JavaScript by default in WebViews.create, and don't redirect to https web pages in annotation descriptions.
 * StackOverflowError at ROITypeAdapters.writeCoordinates when exporting some geometries (https://github.com/qupath/qupath/issues/2115)
 * 'Open image' dialog cannot be resized (https://github.com/qupath/qupath/issues/2099)
 * Drawing/moving annotations can cause jiggly class list scrolling behavior (https://github.com/qupath/qupath/issues/2101)
@@ -19,7 +20,12 @@
 * Failure to load files without file extension when using Drag and Drop (https://github.com/qupath/qupath/issues/2250)
 
 ### Dependency updates
-* Logback 1.5.35
+* Bio-Formats 8.5.0
+* DeepJavaLibrary 0.41.0
+* Groovy 5.1.4
+* Guava 33.8.0-jre
+* Logback 1.6.8
+* SLF4J 2.0.20
 
 
 ## Version 0.7.0
