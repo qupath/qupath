@@ -1,5 +1,6 @@
 package qupath.lib.gui.charts;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -33,6 +34,7 @@ import org.locationtech.jts.geom.Point;
 import org.locationtech.jts.index.quadtree.Quadtree;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import qupath.fx.utils.FXUtils;
 
 public class CanvasScatterChart<X extends Number,Y extends Number> extends ScatterChart<X,Y> implements CanvasChart<X,Y> {
     private static final Logger logger = LoggerFactory.getLogger(CanvasScatterChart.class);
@@ -68,7 +70,6 @@ public class CanvasScatterChart<X extends Number,Y extends Number> extends Scatt
             colorScaleDirty = true;
             redrawNeeded = true;
         });
-        legendSideProperty().subscribe(side -> colorScaleObjectProperty.get().setSide(side));
     }
 
     /**
@@ -313,26 +314,15 @@ public class CanvasScatterChart<X extends Number,Y extends Number> extends Scatt
             box.setPadding(new Insets(0, 100, 0, 100));
             container = box;
         }
-        Set<Node> legendItems = new LinkedHashSet<>();
         if (getData() != null) {
-            for (Series<X,Y> series : getData()) {
-                for (var point : series.getData()) {
-                    var item = colorScaleObjectProperty.get().getLegendItem(series, point);
-                    VBox.setVgrow(item, Priority.ALWAYS);
-                    HBox.setHgrow(item, Priority.ALWAYS);
-                    legendItems.add(item);
-                }
-            }
-        }
+            FXUtils.runOnApplicationThread(() -> {
+                var item = colorScaleObjectProperty.get().createLegend(getData(), getLegendSide());
+                VBox.setVgrow(item, Priority.ALWAYS);
+                HBox.setHgrow(item, Priority.ALWAYS);
 
-        Runnable r = () -> {
-            container.getChildren().setAll(legendItems);
-            setLegend(container);
-        };
-        if (!Platform.isFxApplicationThread()) {
-            Platform.runLater(r);
-        } else {
-            r.run();
+                container.getChildren().setAll(item);
+                setLegend(container);
+            });
         }
     }
 
