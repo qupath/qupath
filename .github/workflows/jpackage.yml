@@ -6,14 +6,23 @@ name: Build packages with jpackage
 on:
   workflow_dispatch:
     inputs:
-      extensions:
-        description: Comma-separated list of extensions to build with.
+      git-ref:
+        description: 'Branch, tag, or SHA to check out'
         required: false
         type: string
+      java-version:
+        description: "The java version to be used in the build"
+        required: false
+        type: string
+
   workflow_call:
     inputs:
-      extensions:
-        description: Comma-separated list of extensions to build with.
+      git_ref:
+        description: 'Branch, tag, or SHA to check out'
+        required: false
+        type: string
+      java-version:
+        description: "The java version to be used in the build"
         required: false
         type: string
 
@@ -43,22 +52,7 @@ jobs:
     - uses: actions/checkout@v6
       with:
         path: qupath
-
-    - name: Clone extensions
-      if: ${{ github.event.inputs.extensions != '' }}
-      run: |
-        IFS=',' read -ra EXTENSIONS <<< "${{ inputs.extensions }}"
-        echo "[includeBuild]" > qupath/include-extra
-        for EXTENSION in "${EXTENSIONS[@]}"; do
-          git clone "https://github.com/qupath/$EXTENSION"
-          echo "../$EXTENSION" >> qupath/include-extra
-        done
-        echo "[dependencies]" >> qupath/include-extra
-        for EXTENSION in "${EXTENSIONS[@]}"; do
-          echo "io.github.qupath:$EXTENSION" >> qupath/include-extra
-        done
-        cat qupath/include-extra
-        ls -lah
+        ref: ${{ inputs.git-ref }}
 
     - name: Set QuPath version
       run: |
@@ -67,7 +61,7 @@ jobs:
     - name: Set up JDK 25
       uses: actions/setup-java@v4
       with:
-        java-version: '25'
+        java-version: ${{ inputs.java-version }}
         distribution: 'temurin'
 
     - name: Setup Gradle

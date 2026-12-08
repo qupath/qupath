@@ -5,6 +5,11 @@ name: Publish snapshot to SciJava Maven
 
 on: 
   workflow_dispatch:
+    inputs:
+      git-ref:
+        description: 'Branch, tag, or SHA to check out'
+        required: false
+        type: string
 
 permissions:
   contents: read
@@ -14,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          ref: ${{ inputs.git-ref }}
       - uses: actions/setup-java@v5
         with:
           java-version: 25
