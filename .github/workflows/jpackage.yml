@@ -6,10 +6,6 @@ name: Build packages with jpackage
 on:
   workflow_dispatch:
     inputs:
-      git-ref:
-        description: 'Branch, tag, or SHA to check out'
-        required: false
-        type: string
       java-version:
         description: "The java version to be used in the build"
         required: false
@@ -17,10 +13,6 @@ on:
 
   workflow_call:
     inputs:
-      git_ref:
-        description: 'Branch, tag, or SHA to check out'
-        required: false
-        type: string
       java-version:
         description: "The java version to be used in the build"
         required: false
@@ -52,7 +44,6 @@ jobs:
     - uses: actions/checkout@v6
       with:
         path: qupath
-        ref: ${{ inputs.git-ref }}
 
     - name: Set QuPath version
       run: |
