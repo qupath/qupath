@@ -19,8 +19,26 @@
 * Hold down `Ctrl` (`Cmd` on macOS) when clicking viewer to focus it without creating an annotation with the brush, wand or points tool (https://github.com/qupath/qupath/pull/2185)
 * The 'Auto set' classification for new annotations can be changed from the popup menu in the viewer (https://github.com/qupath/qupath/pull/2186)
 * *File → Export images... → Rendered RGB (with overlays)...* and *Rendered SVG...* now use viewer z and t positions when exporting 2D images
+* Disable JavaScript by default in WebViews.create, and don't redirect to https web pages in annotation descriptions (https://github.com/qupath/qupath/pull/2253).
+
+
+### Dependency updates
+* Caffeine 3.2.4
+* Commonmark 0.32.0
+* ControlsFX 11.2.7
+* Gson 2.15.0
+* Groovy 6.0.0
+* JavaCPP 1.5.14
+* JavaFX 27.0.1.1
+* OpenCV 4.14.0
+* qupath-fxtras 0.4.1
+* SciJava POM 45.1.0
+* OpenSlide 4.0.1.2
+
+## Version 0.7.1
 
 ### Bug fixes
+* Disable JavaScript by default in WebViews.create, and don't redirect to https web pages in annotation descriptions (https://github.com/qupath/qupath/pull/2253).
 * StackOverflowError at ROITypeAdapters.writeCoordinates when exporting some geometries (https://github.com/qupath/qupath/issues/2115)
 * 'Open image' dialog cannot be resized (https://github.com/qupath/qupath/issues/2099)
 * Drawing/moving annotations can cause jiggly class list scrolling behavior (https://github.com/qupath/qupath/issues/2101)
@@ -28,31 +46,24 @@
 * Nested detections render poorly when filled (https://github.com/qupath/qupath/issues/2112)
 * 'Add shape features' wrongly gives 'Length µm' in pixels (https://github.com/qupath/qupath/issues/2158)
 * Adding single points can cause unhelpful 'empty' point annotations to remain (https://github.com/qupath/qupath/issues/2155)
-* Calling `ImageServer.readRegion(RegionRequest)` can return the wrong pixels if `RegionRequest.getPath()` is wrong (https://github.com/qupath/qupath/issues/2164) 
+* Calling `ImageServer.readRegion(RegionRequest)` can return the wrong pixels if `RegionRequest.getPath()` is wrong (https://github.com/qupath/qupath/issues/2164)
 * The image overview doesn't rescale for very 'tall' images (https://github.com/qupath/qupath/issues/2163)
 * Export snapshot on Linux fails if the extension is not part of the filename (https://github.com/qupath/qupath/issues/2181)
 * Training object classifier for intensity class results in `Positive: Positive` or `Negative: Negative` (https://github.com/qupath/qupath/issues/2200)
 * ImageOps morphological filters (maximum, minimum, opening, closing) are not thread-safe (https://github.com/qupath/qupath/issues/2202)
 * Multithreading bug with `FastPolygonUnion` (https://github.com/qupath/qupath/pull/2220)
 * ImageServer.readRegion doesn't have consistent behavior for out-of-bounds requests (https://github.com/qupath/qupath/issues/2223)
+* Fix GeoJSON output, don't normalize non-area geometries by default (https://github.com/qupath/qupath/issues/2246)
+* Failure to load files without file extension when using Drag and Drop (https://github.com/qupath/qupath/issues/2250)
 
 ### Dependency updates
 * Bio-Formats 8.5.0
-* Caffeine 3.2.4
-* Commonmark 0.32.0
-* ControlsFX 11.2.7
-* DeepJavaLibrary 0.40.0
-* Gson 2.15.0
-* Groovy 6.0.0
-* Guava 33.8.0
-* JavaCPP 1.5.14
-* JavaFX 27.0.1.1
-* Logback 1.6.7
-* OpenCV 4.14.0
-* qupath-fxtras 0.4.1
-* SciJava POM 45.1.0
+* DeepJavaLibrary 0.41.0
+* Groovy 5.1.4
+* Guava 33.8.0-jre
+* Logback 1.6.8
 * SLF4J 2.0.20
-* OpenSlide 4.0.1.2
+
 
 ## Version 0.7.0
 
