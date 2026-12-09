@@ -35,6 +35,7 @@ dependencies {
     implementation("org.bytedeco:gradle-javacpp:${libs.plugins.javacpp.get().version}")
     // Other required Gradle plugins
     implementation("org.beryx:badass-runtime-plugin:${libs.plugins.jpackage.get().version}")
+    implementation(libs.guava)
     implementation("gradle.plugin.org.gradle.crypto:checksum:${libs.plugins.checksum.get().version}")
     implementation("org.openjfx:javafx-plugin:${libs.plugins.javafx.get().version}")
     implementation("com.github.jk1:gradle-license-report:${libs.plugins.license.report.get().version}")
