@@ -27,7 +27,7 @@
 * Commonmark 0.32.0
 * ControlsFX 11.2.7
 * Gson 2.15.0
-* Groovy 6.0.0
+* Groovy 6.0.1
 * JavaCPP 1.5.14
 * JavaFX 27.0.1.1
 * OpenCV 4.14.0
