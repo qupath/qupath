@@ -71,7 +71,7 @@ public class ColorScales {
 	 * @param measurement the measurement name
 	 * @return a continuous color scale
 	 */
-	public ContinuousColorScale fromMeasurement(String measurement) {
+	public static ContinuousColorScale fromMeasurement(String measurement) {
 		return new MeasurementColorScale(measurement);
 	}
 
@@ -85,42 +85,7 @@ public class ColorScales {
 			super(name);
 		}
 
-		@Override
-		public void prepare(List<? extends XYChart.Series<?, ?>> seriesList) {
-			double min = Double.POSITIVE_INFINITY;
-			double max = Double.NEGATIVE_INFINITY;
-			for (var series : seriesList) {
-				for (var data : series.getData()) {
-					double val = getMeasurement(data);
-					if (!Double.isFinite(val)) {
-						continue;
-					}
-					min = Math.min(min, val);
-					max = Math.max(max, val);
-				}
-			}
-			if (min == Double.POSITIVE_INFINITY && max == Double.NEGATIVE_INFINITY) {
-				return;
-			}
-			if (isAutoRanging()) {
-				lowerBound(Math.min(min, getLowerBound()));
-				upperBound(Math.max(max, getUpperBound()));
-			} else {
-				if (getLowerBound() == Double.POSITIVE_INFINITY) {
-					lowerBound(Math.min(min, getLowerBound()));
-				}
-				if (getUpperBound() == Double.NEGATIVE_INFINITY) {
-					upperBound(Math.max(max, getUpperBound()));
-				}
-			}
-			// first set the bounds directly so that we can calculate colors
-			colorAxis.setLowerBound(getLowerBound());
-			colorAxis.setUpperBound(getUpperBound());
-			// then call invalidateRange so we hopefully get the nice auto-ranging from jfx (if set)
-			colorAxis.invalidateRange(List.of());
-		}
-
-		private double getMeasurement(XYChart.Data<?, ?> data) {
+		protected double getMeasurement(XYChart.Data<?, ?> data) {
 			if (data.getExtraValue() instanceof PathObject pathObject) {
 				return pathObject.getMeasurementList().get(name);
 			} else {

@@ -28,7 +28,6 @@ public abstract class ContinuousColorScale implements ColorScale {
     protected final NumberAxis colorAxis = new NumberAxis();
     protected String name;
     protected ColorMaps.ColorMap colorMap = ColorMaps.getDefaultColorMap();
-    protected Node legend;
     private double upperBound;
     private double lowerBound;
 
@@ -44,7 +43,7 @@ public abstract class ContinuousColorScale implements ColorScale {
      * Set the scale name
      *
      * @param name the name
-     * @return this builder
+     * @return this scale
      */
     public ContinuousColorScale name(String name) {
         this.name = name;
@@ -55,7 +54,7 @@ public abstract class ContinuousColorScale implements ColorScale {
      * Set the color map
      *
      * @param colorMap the color map
-     * @return this builder
+     * @return this scale
      */
     public ContinuousColorScale colorMap(ColorMaps.ColorMap colorMap) {
         this.colorMap = colorMap;
@@ -66,7 +65,7 @@ public abstract class ContinuousColorScale implements ColorScale {
      * Set whether the legend auto-ranges based on the input data or is manually set
      *
      * @param autoRanging whether to use autoranging see {@link NumberAxis}
-     * @return this builder
+     * @return this scale
      */
     public ContinuousColorScale autoRanging(boolean autoRanging) {
         colorAxis.setAutoRanging(autoRanging);
@@ -77,7 +76,7 @@ public abstract class ContinuousColorScale implements ColorScale {
      * The scale's lower bound (useful if not autoranging)
      *
      * @param lowerBound the lower bound
-     * @return this builder
+     * @return this scale
      */
     public ContinuousColorScale lowerBound(double lowerBound) {
         this.lowerBound = lowerBound;
@@ -88,7 +87,7 @@ public abstract class ContinuousColorScale implements ColorScale {
      * The scale's upper bound (useful if not autoranging)
      *
      * @param upperBound the upper bound
-     * @return this builder
+     * @return this scale
      */
     public ContinuousColorScale upperBound(double upperBound) {
         this.upperBound = upperBound;
@@ -99,7 +98,7 @@ public abstract class ContinuousColorScale implements ColorScale {
      * Set the tick unit
      *
      * @param tickUnit the increment between ticks in data units
-     * @return this builder
+     * @return this scale
      */
     public ContinuousColorScale tickUnit(double tickUnit) {
         this.colorAxis.setTickUnit(tickUnit);
@@ -110,7 +109,7 @@ public abstract class ContinuousColorScale implements ColorScale {
      * Set the tick unit based on the upper and lower bounds of the scale and an integer number of ticks
      *
      * @param numTicks the number of ticks
-     * @return this builder
+     * @return this scale
      * @throws UnsupportedOperationException if the scale bounds are not yet set
      */
     public ContinuousColorScale numTicks(int numTicks) {
@@ -148,15 +147,6 @@ public abstract class ContinuousColorScale implements ColorScale {
     }
 
     /**
-     * Set the tick distance in data units
-     *
-     * @param tickUnit the new tick unit
-     */
-    public void setTickUnit(double tickUnit) {
-        this.colorAxis.setTickUnit(tickUnit);
-    }
-
-    /**
      * Get the current tick unit
      *
      * @return the current tick unit
@@ -165,6 +155,43 @@ public abstract class ContinuousColorScale implements ColorScale {
         return this.colorAxis.getTickUnit();
     }
 
+
+    @Override
+    public void prepare(List<? extends XYChart.Series<?, ?>> seriesList) {
+        double min = Double.POSITIVE_INFINITY;
+        double max = Double.NEGATIVE_INFINITY;
+        for (var series : seriesList) {
+            for (var data : series.getData()) {
+                double val = getMeasurement(data);
+                if (!Double.isFinite(val)) {
+                    continue;
+                }
+                min = Math.min(min, val);
+                max = Math.max(max, val);
+            }
+        }
+        if (min == Double.POSITIVE_INFINITY && max == Double.NEGATIVE_INFINITY) {
+            return;
+        }
+        if (isAutoRanging()) {
+            lowerBound(Math.min(min, getLowerBound()));
+            upperBound(Math.max(max, getUpperBound()));
+        } else {
+            if (getLowerBound() == Double.POSITIVE_INFINITY) {
+                lowerBound(Math.min(min, getLowerBound()));
+            }
+            if (getUpperBound() == Double.NEGATIVE_INFINITY) {
+                upperBound(Math.max(max, getUpperBound()));
+            }
+        }
+        // first set the bounds directly so that we can calculate colors
+        colorAxis.setLowerBound(getLowerBound());
+        colorAxis.setUpperBound(getUpperBound());
+        // then call invalidateRange so we hopefully get the nice auto-ranging from jfx (if set)
+        colorAxis.invalidateRange(List.of());
+    }
+
+    protected abstract double getMeasurement(XYChart.Data<?, ?> data);
 
     @Override
     public Node createLegend(Collection<? extends XYChart.Series<?, ?>> series, Side side) {
@@ -178,32 +205,50 @@ public abstract class ContinuousColorScale implements ColorScale {
         }
         scaleRect.setBackground(new Background(new BackgroundFill(grad, null, null)));
 
+        // in case one scale is displayed in multiple places
+        var displayAxis = copyColorAxis();
+//        var displayAxis = colorAxis;
+
         Pane container;
         if (side.isVertical()) {
             var box = new HBox();
             if (side == Side.LEFT) {
-                box.getChildren().addAll(colorAxis, scaleRect);
+                box.getChildren().addAll(displayAxis, scaleRect);
             } else {
-                box.getChildren().addAll(scaleRect, colorAxis);
+                box.getChildren().addAll(scaleRect, displayAxis);
             }
             scaleRect.setPrefWidth(20); // consider parameterizing
-            colorAxis.setSide(side);
+            displayAxis.setSide(side);
             container = box;
             container.setPadding(new Insets(25, 5, 25, 5));
         } else {
             var box = new VBox();
             if (side == Side.TOP) {
-                box.getChildren().addAll(colorAxis, scaleRect);
+                box.getChildren().addAll(displayAxis, scaleRect);
             } else {
-                box.getChildren().addAll(scaleRect, colorAxis);
+                box.getChildren().addAll(scaleRect, displayAxis);
             }
             scaleRect.setPrefHeight(20); // consider parameterizing
-            colorAxis.setSide(side);
+            displayAxis.setSide(side);
             container = box;
             container.setPadding(new Insets(5, 25, 5, 25));
         }
         container.getStyleClass().add("chart-legend");
         return container;
+    }
+
+    private NumberAxis copyColorAxis() {
+        var copyAxis = new NumberAxis();
+        copyAxis.setLabel(this.name);
+        copyAxis.setMinorTickVisible(false);
+        copyAxis.setForceZeroInRange(false);
+        copyAxis.setAnimated(false);
+        copyAxis.setLowerBound(getLowerBound());
+        copyAxis.setUpperBound(getUpperBound());
+        copyAxis.setTickUnit(colorAxis.getTickUnit());
+        copyAxis.setAutoRanging(isAutoRanging());
+        copyAxis.invalidateRange(List.of());
+        return copyAxis;
     }
 
     static List<Stop> createStops(ColorMaps.ColorMap colorMap, double min, double max) {
