@@ -880,7 +880,7 @@ public class Charts {
 	 * @param hierarchy the {@link PathObjectHierarchy}
 	 * @return a color scale showing objects in their PathClass color, the default object color, or the selected object color as appropriate.
 	 */
-	static ColorScale createPathClassColorScale(PathObjectHierarchy hierarchy) {
+	public static ColorScale createPathClassColorScale(PathObjectHierarchy hierarchy) {
 		return new ColorScales.AbstractColorScale() {
 			@Override
 			public Color getColor(XYChart.Series<?, ?> series, XYChart.Data<?, ?> data) {
