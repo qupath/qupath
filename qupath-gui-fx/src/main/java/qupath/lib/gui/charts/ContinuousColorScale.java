@@ -28,8 +28,8 @@ public abstract class ContinuousColorScale implements ColorScale {
     protected final NumberAxis colorAxis = new NumberAxis();
     protected String name;
     protected ColorMaps.ColorMap colorMap = ColorMaps.getDefaultColorMap();
-    private double upperBound;
-    private double lowerBound;
+    private double upperBound = Double.NEGATIVE_INFINITY;
+    private double lowerBound = Double.POSITIVE_INFINITY;
 
     ContinuousColorScale(String name) {
         this.name = name;
@@ -113,7 +113,7 @@ public abstract class ContinuousColorScale implements ColorScale {
      * @throws UnsupportedOperationException if the scale bounds are not yet set
      */
     public ContinuousColorScale numTicks(int numTicks) {
-        if (upperBound == Double.NEGATIVE_INFINITY || lowerBound == Double.POSITIVE_INFINITY) {
+        if (!Double.isFinite(upperBound) || !Double.isFinite(lowerBound)) {
             throw new UnsupportedOperationException("Cannot set number ticks when bounds are unknown.");
         }
         return tickUnit(Math.abs(upperBound - lowerBound) / (numTicks - 1));
