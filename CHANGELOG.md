@@ -1,3 +1,10 @@
+## Version 0.7.2
+
+### Bug fixes
+
+* Add jdkl.localedata to jdk modules (inadvertently removed in v0.7.0, https://github.com/qupath/qupath/pull/2266)
+* Improve out-of-bounds checks (https://github.com/qupath/qupath/pull/2264)
+
 ## Version 0.7.1
 
 ### Bug fixes
