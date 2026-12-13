@@ -21,6 +21,8 @@
 * *File → Export images... → Rendered RGB (with overlays)...* and *Rendered SVG...* now use viewer z and t positions when exporting 2D images
 * Disable JavaScript by default in WebViews.create, and don't redirect to https web pages in annotation descriptions (https://github.com/qupath/qupath/pull/2253).
 
+### Bug fixes
+* Olympus VSI images cause frequent out-of-bounds exceptions (https://github.com/qupath/qupath/issues/2263)
 
 ### Dependency updates
 * Caffeine 3.2.4
