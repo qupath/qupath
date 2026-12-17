@@ -297,9 +297,17 @@ public class ServerTools {
 
 	/**
 	 * Check if a region request is within the bounds of an image, and throw an exception if not.
+	 * <p>
+	 * Note that this incorporates the downsample information as well, and therefore may return <code>true</code>
+	 * if the request can be fulfilled after downsampling is applied, even if coordinates fall outside the image bounds
+	 * at full resolution.
+	 * <p>
+	 * This is necessary to handle region requests that are generated from tile requests for image pyramids that have
+	 * awkward pyramid levels (with lower resolutions slightly bigger than one might expect, likely due to rounding).
 	 * @param server the image server, which defines the image bounds
 	 * @param request the region request
 	 * @throws IOException if the request is out-of-bounds
+	 * @since v0.7.2
 	 */
 	public static void checkRegionWithinBoundsOrThrow(ImageServer<?> server, RegionRequest request) throws IOException {
 		if (!checkRegionWithinBounds(server, request))
@@ -309,19 +317,60 @@ public class ServerTools {
 
 	/**
 	 * Check if a region request is within the bounds of an image.
+	 * Note that this incorporates the downsample information as well, and therefore may return <code>true</code>
+	 * if the request can be fulfilled after downsampling is applied, even if coordinates fall outside the image bounds
+	 * at full resolution.
+	 * <p>
+	 * This is necessary to handle region requests that are generated from tile requests for image pyramids that have
+	 * awkward pyramid levels (with lower resolutions slightly bigger than one might expect, likely due to rounding).
 	 * @param server the image server, which defines the image bounds
 	 * @param request the region request
 	 * @return true if the request is on an available z-slice and time-point, and falls entirely within the image bounds.
+	 * @since v0.7.2
 	 */
 	public static boolean checkRegionWithinBounds(ImageServer<?> server, RegionRequest request) {
 		if (request.getZ() < 0 || request.getZ() >= server.nZSlices())
 			return false;
 		if (request.getT() < 0 || request.getT() >= server.nTimepoints())
 			return false;
-		return request.getMinX() >= 0 &&
+		// If we are within the full image bounds, return true
+		boolean withinBounds = request.getMinX() >= 0 &&
 				request.getMinY() >= 0 &&
 				request.getMaxX() <= server.getWidth() &&
 				request.getMinY() <= server.getHeight();
+		if (withinBounds)
+			return true;
+		// If we are not within the full image bounds, things are more complicated because of
+		// https://github.com/qupath/qupath/issues/2263
+		// We need to incorporate the resolution level information, in case upsampled coordinates fall
+		// slightly outside the bounds.
+		// This can occur if a pyramid level is slightly larger than expected
+		// (probably due to rounding up image dimensions, instead of rounding down).
+		int level = getPreferredResolutionLevel(server, request.getDownsample());
+		if (level == 0) {
+			return false;
+		} else {
+			// A common scenario is that the region request exactly matches a tile
+			var tiles = server.getTileRequestManager().getTileRequests(request);
+			if (tiles.size() == 1 && tiles.iterator().next().getRegionRequest().equals(request))
+				return true;
+			// Check that we have tiles that cover the full dimensions of the request
+			int minX = Integer.MAX_VALUE;
+			int minY = Integer.MAX_VALUE;
+			int maxX = -Integer.MAX_VALUE;
+			int maxY = -Integer.MAX_VALUE;
+			for (var tile : tiles) {
+				var tileRegion = tile.getRegionRequest();
+				minX = Math.min(minX, tileRegion.getMinX());
+				minY = Math.min(minY, tileRegion.getMinY());
+				maxX = Math.max(maxX, tileRegion.getMaxX());
+				maxY = Math.max(maxY, tileRegion.getMaxY());
+			}
+			return request.getMinX() >= minX &&
+					request.getMinY() >= minY &&
+					request.getMaxX() <= maxX &&
+					request.getMaxY() <= maxY;
+		}
 	}
 
 
