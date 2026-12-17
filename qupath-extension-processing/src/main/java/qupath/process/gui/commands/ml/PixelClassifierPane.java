@@ -8,13 +8,13 @@
  * it under the terms of the GNU General Public License as
  * published by the Free Software Foundation, either version 3 of the
  * License, or (at your option) any later version.
- * 
+ *
  * QuPath is distributed in the hope that it will be useful,
  * but WITHOUT ANY WARRANTY; without even the implied warranty of
  * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
  * GNU General Public License for more details.
- * 
- * You should have received a copy of the GNU General Public License 
+ *
+ * You should have received a copy of the GNU General Public License
  * along with QuPath.  If not, see <https://www.gnu.org/licenses/>.
  * #L%
  */
@@ -43,6 +43,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.ContentDisplay;
 import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.Separator;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
@@ -53,6 +54,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.Priority;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.TextAlignment;
 import javafx.stage.Stage;
@@ -293,7 +295,10 @@ public class PixelClassifierPane {
 
 		handleImageDataChange(null, imageData);
 
-		return createStage(new BorderPane(paneMain));
+		var container = new ScrollPane(paneMain);
+		container.setFitToWidth(true);
+		container.setFitToHeight(true);
+		return createStage(container);
 	}
 
 	private void handleShowDetails(boolean doShow) {
@@ -401,7 +406,7 @@ public class PixelClassifierPane {
 		comboResolutions.getSelectionModel().select(ind);
 	}
 
-	private Stage createStage(Pane content) {
+	private Stage createStage(Region content) {
 		var stage = new Stage();
 		stage.setScene(new Scene(content));
 
