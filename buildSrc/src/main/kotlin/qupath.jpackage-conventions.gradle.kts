@@ -57,7 +57,8 @@ runtime {
 
         "jdk.unsupported",      // May be needed by some dependencies for sun.misc.Unsafe
         "jdk.zipfs",            // Needed for zip filesystem support
-        "jdk.management.agent"  // Enables VisualVM to connect and sample CPU use
+        "jdk.management.agent", // Enables VisualVM to connect and sample CPU use
+        "jdk.localedata"        // Provides the locale data for locales other than US locale.
     )
 
     val params = JPackageParams(

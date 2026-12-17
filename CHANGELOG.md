@@ -22,6 +22,9 @@
 * Disable JavaScript by default in WebViews.create, and don't redirect to https web pages in annotation descriptions (https://github.com/qupath/qupath/pull/2253).
 
 
+### Bug fixes
+* External language resources are detected but unavailable for selection (https://github.com/qupath/qupath/issues/2265)
+
 ### Dependency updates
 * Caffeine 3.2.4
 * Commonmark 0.32.0
